@@ -53,6 +53,19 @@ utils.$('.card').forEach($card => {
 
 function setupCardClickHandlers() {
   utils.$('.card').forEach($card => {
+    // 添加触摸事件支持
+    $card.addEventListener("touchstart", (e) => {
+      e.preventDefault(); // 防止默认的触摸行为
+      if (activeCardAnimation && !activeCardAnimation.completed) {
+        return;
+      }
+      selectCardNum += 1;
+      const cardAnimation = createCardAnimation($card, selectCardNum);
+      activeCardAnimation = cardAnimation;
+      cardAnimation.play();
+    }, { passive: false });
+    
+    // 保留点击事件以支持桌面端
     $card.addEventListener("click", () => {
       if (activeCardAnimation && !activeCardAnimation.completed) {
         return;
@@ -63,7 +76,7 @@ function setupCardClickHandlers() {
       cardAnimation.play();
     });
   });
-}
+};
 
 function createCardAnimation($card, num) {
   const animation = createTimeline({
